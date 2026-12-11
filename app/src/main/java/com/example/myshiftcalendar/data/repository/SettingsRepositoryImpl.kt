@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.myshiftcalendar.domain.model.ShiftSettings
 import com.example.myshiftcalendar.domain.repository.SettingsRepository
+import com.example.myshiftcalendar.util.SHIFT_SETTINGS
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -16,7 +17,7 @@ import kotlinx.coroutines.flow.map
 import java.time.LocalTime
 import javax.inject.Inject
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "shift_settings")
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = SHIFT_SETTINGS)
 
 class SettingsRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context // аннотация предоставляет контекст всего приложения
