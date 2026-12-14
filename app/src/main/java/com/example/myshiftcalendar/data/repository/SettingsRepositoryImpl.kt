@@ -2,6 +2,7 @@ package com.example.myshiftcalendar.data.repository
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -32,7 +33,7 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override val settingsFlow: Flow<ShiftSettings> = context.dataStore.data
             .catch { exception ->
-                if (exception is Exception) {
+                if (exception is IOException) {
                     emit(emptyPreferences())
                 } else {
                     throw exception
