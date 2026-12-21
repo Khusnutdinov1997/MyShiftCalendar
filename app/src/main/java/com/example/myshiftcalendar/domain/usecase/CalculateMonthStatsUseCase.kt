@@ -5,9 +5,8 @@ import com.example.myshiftcalendar.domain.model.Shift
 import com.example.myshiftcalendar.domain.model.ShiftType
 import java.time.Duration
 import java.time.YearMonth
-import javax.inject.Inject
 
-class CalculateMonthStatsUseCase @Inject constructor() {
+class CalculateMonthStatsUseCase{
     operator fun invoke(
         yearMonth: YearMonth,
         shifts: List<Shift>
