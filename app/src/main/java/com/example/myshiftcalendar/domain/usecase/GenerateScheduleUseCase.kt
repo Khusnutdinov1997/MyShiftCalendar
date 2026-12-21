@@ -4,7 +4,6 @@ import com.example.myshiftcalendar.domain.model.Shift
 import com.example.myshiftcalendar.domain.model.ShiftType
 import com.example.myshiftcalendar.domain.repository.SettingsRepository
 import com.example.myshiftcalendar.domain.repository.ShiftRepository
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -52,7 +51,7 @@ class GenerateScheduleUseCase @Inject constructor(
                 }
 
                 1 -> {
-                    val endDate = if (!settings.nightEndTime.isAfter(settings.dayStartTime)) {
+                    val endDate = if (!settings.nightEndTime.isAfter(settings.nightStartTime)) {
                         currentDate.plusDays(1)
                     }else{
                         currentDate
@@ -60,8 +59,8 @@ class GenerateScheduleUseCase @Inject constructor(
                     generatedShifts.add(
                         Shift(
                             type = ShiftType.NIGHT,
-                            startDateTime = LocalDateTime.of(currentDate, settings.dayStartTime),
-                            endDateTime = LocalDateTime.of(currentDate, settings.nightEndTime),
+                            startDateTime = LocalDateTime.of(currentDate, settings.nightStartTime),
+                            endDateTime = LocalDateTime.of(endDate, settings.nightEndTime),
                             isExtra = false
                         )
                     )
