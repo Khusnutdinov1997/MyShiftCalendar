@@ -7,7 +7,6 @@ data class Shift(
     val startDateTime: LocalDateTime,
     val endDateTime: LocalDateTime,
     val type: ShiftType,
-    val isExtra: Boolean = false,
-
+    val isExtra: Boolean = false
 )
 
