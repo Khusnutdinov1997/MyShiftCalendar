@@ -6,7 +6,6 @@ import com.example.myshiftcalendar.domain.repository.SettingsRepository
 import com.example.myshiftcalendar.domain.repository.ShiftRepository
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
@@ -24,13 +23,6 @@ class GenerateScheduleUseCase @Inject constructor(
         val firstDay = yearMonth.atDay(1)
         val lastDay = yearMonth.atEndOfMonth()
 
-        shiftRepository.deleteShiftsInRange(
-            start = firstDay.atStartOfDay(),
-            end = yearMonth.plusMonths(1)
-                .atDay(1)
-                .atStartOfDay(),
-            onlyMain = !overwriteExtra
-        )
         val generatedShifts = mutableListOf<Shift>()
         var currentDate = firstDay
 
@@ -41,26 +33,23 @@ class GenerateScheduleUseCase @Inject constructor(
             when (cycleIndex) {
                 0 -> {
                     generatedShifts.add(
-                        Shift(
+                        Shift.create(
+                            date = currentDate,
+                            startTime = settings.dayStartTime,
+                            endTime = settings.dayEndTime,
                             type = ShiftType.DAY,
-                            startDateTime = LocalDateTime.of(currentDate, settings.dayStartTime),
-                            endDateTime = LocalDateTime.of(currentDate, settings.dayEndTime),
                             isExtra = false
                         )
                     )
                 }
 
                 1 -> {
-                    val endDate = if (!settings.nightEndTime.isAfter(settings.nightStartTime)) {
-                        currentDate.plusDays(1)
-                    }else{
-                        currentDate
-                    }
                     generatedShifts.add(
-                        Shift(
+                        Shift.create(
+                            date = currentDate,
+                            startTime = settings.nightStartTime,
+                            endTime = settings.nightEndTime,
                             type = ShiftType.NIGHT,
-                            startDateTime = LocalDateTime.of(currentDate, settings.nightStartTime),
-                            endDateTime = LocalDateTime.of(endDate, settings.nightEndTime),
                             isExtra = false
                         )
                     )
@@ -68,6 +57,11 @@ class GenerateScheduleUseCase @Inject constructor(
             }
             currentDate = currentDate.plusDays(1)
         }
-        shiftRepository.insertShifts(generatedShifts)
+        shiftRepository.replaceSchedule(
+            start = firstDay.atStartOfDay(),
+            endExclusive = yearMonth.plusMonths(1).atDay(1).atStartOfDay(),
+            shifts = generatedShifts,
+            overwriteExtra = overwriteExtra
+        )
     }
 }

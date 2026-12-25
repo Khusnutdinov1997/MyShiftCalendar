@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import java.time.YearMonth
+import kotlin.math.truncate
 
 @Composable
 fun CalendarGrid(
@@ -63,13 +64,10 @@ fun CalendarGrid(
             ) {
                 for (i in 0 until 7) {
                     val day = week.getOrNull(i)
-                    Text(
-                        text = day?.toString() ?: "",
-                        modifier = Modifier.weight(1f),
-                        color = Color.White,
-                        textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodyMedium
-                        )
+                    DayCell(
+                        day = day,
+                        modifier = modifier.weight(1f)
+                    )
                 }
             }
         }
